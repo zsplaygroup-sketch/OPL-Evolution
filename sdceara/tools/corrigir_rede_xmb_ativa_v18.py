@@ -6,8 +6,7 @@ import re
 path = Path("src/evo_ui.c")
 src = path.read_text(encoding="utf-8")
 start = r"static void evoXmbTechNetwork(void)\n\{"
-end = r"\n\}\n\nstatic void evoXmbDrawTechnical\(void\)"
-pattern = start + r"[\s\S]*?" + end
+pattern = start + r"[\s\S]*?\n\}"
 
 replacement = r'''static void evoXmbTechNetwork(void)
 {
@@ -39,9 +38,7 @@ replacement = r'''static void evoXmbTechNetwork(void)
     evoXmbMini(440, 244, 160, "X: editar o campo", evoColWhite);
     evoXmbMini(440, 267, 160, "Cima/baixo: navegar", evoColWhite);
     evoXmbMini(440, 346, 160, "SMB: configuravel", evoColWhite);
-}
-
-static void evoXmbDrawTechnical(void)'''
+}'''
 patched, count = re.subn(pattern, lambda _: replacement, src, count=1)
 if count != 1:
     raise SystemExit(f"FALHA: renderer XMB ativo nao encontrado exatamente uma vez (achados {count})")
