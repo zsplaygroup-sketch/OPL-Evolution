@@ -5,7 +5,7 @@ import re
 
 path = Path("src/evo_ui.c")
 src = path.read_text(encoding="utf-8")
-start = r"static void evoXmbTechNetwork(void)\n\{"
+start = r"static void evoXmbTechNetwork\(void\)\n\{"
 pattern = start + r"[\s\S]*?\n\}"
 
 replacement = r'''static void evoXmbTechNetwork(void)
