@@ -41,6 +41,9 @@ replacement = r'''static void evoXmbTechNetwork(void)
 }'''
 patched, count = re.subn(pattern, lambda _: replacement, src, count=1)
 if count != 1:
+    print("DIAGNOSTICO: simbolos de rede no fonte final:")
+    for m in re.finditer(r"evoXmbTechNetwork|evoXmbDrawTechnical|evoXmbTech|Informacoes somente|Network status", src):
+        print("RENDERER:", repr(src[max(0, m.start()-180):m.start()+310]))
     raise SystemExit(f"FALHA: renderer XMB ativo nao encontrado exatamente uma vez (achados {count})")
 
 # Fail closed: don't produce a green build when only the unused legacy renderer changed.
