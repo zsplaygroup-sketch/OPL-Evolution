@@ -15,6 +15,10 @@ patch_one("modules/isofs/isofs.c",
           "#include <thsemap.h>",
           "#include <thsemap.h>\n#include <thbase.h>",
           "incluir DelayThread IOP")
+patch_one("modules/isofs/imports.lst",
+          "thsemap_IMPORTS_end\n\n",
+          "thsemap_IMPORTS_end\n\nthbase_IMPORTS_start\nI_DelayThread\nthbase_IMPORTS_end\n\n",
+          "import de DelayThread no modulo ISOFS")
 anchor = """int read_raw_data(u8 *addr, u32 size, u32 offset, u32 shift)
 {
     u32 lba = offset / (2048 >> shift);  // avoid overflow by shifting sector size instead of offset
