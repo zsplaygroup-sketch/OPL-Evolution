@@ -1,4 +1,4 @@
-name: SD Ceara Games - v1.8 DIAGNOSTICO ZSO USB BOMBA PATCH
+name: SD Ceara Games - v1.8 RECUPERAR ZSO BOMBA PATCH TESTE
 
 on:
   workflow_dispatch:
@@ -511,6 +511,21 @@ jobs:
           assert 'cache->games[j].name' in s
           print('DIAGNOSTICO APROVADO: causa registrada no scanner e exibida no SELECT')
           PY_DIAG
+      - name: Corrigir SYSTEM.CNF nao padrao (Bomba Patch)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 sdceara/tools/corrigir_bomba_systemcnf_v18.py
+          python3 - <<'PY_CNF'
+          from pathlib import Path
+          s=Path('src/supportbase.c').read_text()
+          ui=Path('src/evo_ui.c').read_text()
+          assert 'sdGetStartupExecName("iso:/SYSTEM.CNF;1"' in s
+          assert 'sdBootFromRawCnf' in s and 'sdBootFromRoot' in s
+          assert 'sdZsoCnfRecovered' in s and 'recuperados:%u' in ui
+          assert 'GetStartupExecName(path, out, maxlen)' in s
+          print('PASSOU: rotinas original e alternativa verificadas')
+          PY_CNF
       - name: Compilar ELF v1.8 para PlayStation 2
         shell: bash
         run: |
@@ -518,15 +533,15 @@ jobs:
           make clean
           make evolution
           test -s OPL-EVOLUTION.ELF
-          cp OPL-EVOLUTION.ELF SD-CEARA-GAMES-EVOLUTION-XMB-v1.8-ZSO-DIAGNOSTICO-BOMBA-TESTE.ELF
-          sha256sum SD-CEARA-GAMES-EVOLUTION-XMB-v1.8-ZSO-DIAGNOSTICO-BOMBA-TESTE.ELF > SD-CEARA-GAMES-EVOLUTION-XMB-v1.8-ZSO-DIAGNOSTICO-SHA256.txt
+          cp OPL-EVOLUTION.ELF SD-CEARA-GAMES-EVOLUTION-XMB-v1.8-BOMBA-SYSTEMCNF-CORRECAO-TESTE.ELF
+          sha256sum SD-CEARA-GAMES-EVOLUTION-XMB-v1.8-BOMBA-SYSTEMCNF-CORRECAO-TESTE.ELF > SD-CEARA-GAMES-EVOLUTION-XMB-v1.8-BOMBA-SYSTEMCNF-SHA256.txt
       - name: Publicar ELF experimental v1.8
         uses: actions/upload-artifact@v4
         with:
-          name: SD-CEARA-GAMES-EVOLUTION-XMB-v1.8-ZSO-DIAGNOSTICO-BOMBA-TESTE
+          name: SD-CEARA-GAMES-EVOLUTION-XMB-v1.8-BOMBA-SYSTEMCNF-CORRECAO-TESTE
           path: |
-            SD-CEARA-GAMES-EVOLUTION-XMB-v1.8-ZSO-DIAGNOSTICO-BOMBA-TESTE.ELF
-            SD-CEARA-GAMES-EVOLUTION-XMB-v1.8-ZSO-DIAGNOSTICO-SHA256.txt
+            SD-CEARA-GAMES-EVOLUTION-XMB-v1.8-BOMBA-SYSTEMCNF-CORRECAO-TESTE.ELF
+            SD-CEARA-GAMES-EVOLUTION-XMB-v1.8-BOMBA-SYSTEMCNF-SHA256.txt
             sdceara-edition-v0.7.json
             sdceara-edition-v0.8.json
             sdceara-edition-v0.9.json
