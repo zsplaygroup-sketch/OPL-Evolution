@@ -32,7 +32,7 @@ static int sdBootFromRawCnf(const char *path, char *out, int maxlen)
 {
     FILE *f = fopen(path, "rb");
     unsigned char raw[4096];
-    char cleaned[4096];
+    char cleaned[sizeof(raw) + 1];
     size_t n, i, k, j = 0;
     int hasBoot2, keyLen;
 
