@@ -49,14 +49,15 @@ jobs:
         run: |
           set -euo pipefail
           TAG="v1.8-systemcnf-corrigido-funtuna"
-          if gh release view "$TAG" >/dev/null 2>&1; then
+          if gh release view "$TAG" --repo zsplaygroup-sketch/OPL-Evolution >/dev/null 2>&1; then
             echo "Release ja existe; nao sobrescrever arquivos validados"
             exit 1
           fi
           gh release create "$TAG" \
+            --repo zsplaygroup-sketch/OPL-Evolution \
             SD-CEARA-OPL-v1.8-SYSTEMCNF-CORRIGIDO-FUNTUNA.ELF \
             SD-CEARA-OPL-v1.8-SYSTEMCNF-CORRIGIDO-FUNTUNA.sha256 \
             --target "$GITHUB_SHA" \
             --title "SD CEARA GAMES - OPL Evolution v1.8 SYSTEM.CNF corrigido" \
             --notes "ELF com SHA-256 verificado, exatamente igual ao testado pelo usuario em pendrives 64 GB e 128 GB, com Bomba Patch listado e executando. Para integracao no instalador FunTuna V1. Nao substitui releases historicos."
-          gh release view "$TAG" --json tagName,url,assets
+          gh release view "$TAG" --repo zsplaygroup-sketch/OPL-Evolution --json tagName,url,assets
